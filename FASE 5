@@ -1,0 +1,56 @@
+CATALOGO = [
+    ["El viaje", 2021, 8.5, "Aventura"],
+    ["Código secreto", 2019, 9.0, "Suspenso"],
+    ["Horizonte", 2023, 7.8, "Drama"],
+    ["La última señal", 2020, 8.0, "Ciencia ficción"],
+    ["Voces del bosque", 2018, 8.7, "Documental"],
+    ["Misión orbital", 2022, 9.2, "Ciencia ficción"],
+    ["Un nuevo comienzo", 2024, 8.1, "Drama"],
+]
+
+UMBRAL_CALIFICACION = 8.0
+ANIO_LIMITE = 2020
+
+
+def contar_titulos_criterios(catalogo, umbral, anio_limite):
+    """Cuenta títulos que cumplen ambos criterios."""
+    contador = 0
+
+    for titulo in catalogo:
+        anio = titulo[1]
+        calificacion = titulo[2]
+
+        if calificacion >= umbral and anio >= anio_limite:
+            contador += 1
+
+    return contador
+
+
+def mostrar_catalogo(catalogo):
+    """Muestra el catálogo en formato tabular."""
+    print("\nCATÁLOGO DE LA VIDEOTECA")
+    print("-" * 62)
+    print(f"{'Título':<22} {'Año':<8} {'Calificación':<14} {'Género'}")
+    print("-" * 62)
+
+    for titulo in catalogo:
+        print(f"{titulo[0]:<22} {titulo[1]:<8} {titulo[2]:<14} {titulo[3]}")
+
+
+def main():
+    mostrar_catalogo(CATALOGO)
+
+    total = contar_titulos_criterios(
+        CATALOGO,
+        UMBRAL_CALIFICACION,
+        ANIO_LIMITE
+    )
+
+    print("\nCRITERIOS DE SELECCIÓN")
+    print(f"Calificación mínima: {UMBRAL_CALIFICACION}")
+    print(f"Año mínimo: {ANIO_LIMITE}")
+    print(f"Total de títulos que cumplen ambos criterios: {total}")
+
+
+if __name__ == "__main__":
+    main()
